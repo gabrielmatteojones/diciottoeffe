@@ -1,0 +1,14 @@
+---
+layout: page
+title: Trasparenza
+lead: Documenti organizzativi, statuti, rendicontazioni, comunicazioni e informazioni sulla governance. Pubblichiamo solo documenti reali e disponibili.
+permalink: /trasparenza/
+---
+<div class="filters">
+  <label>Progetto <select id="d-proj"><option value="">Tutti</option><option value="18f">18F (gruppo)</option>{% for p in site.data.projects %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+  <label>Categoria <select id="d-cat"><option value="">Tutte</option><option>Trasparenza</option><option>Amministrativo</option><option>Statuto</option><option>Rendiconto</option><option>Governance</option></select></label>
+</div>
+{% assign docs = site.documents | sort: "date" | reverse %}
+<div id="docs">{% include doc-list.html items=docs %}</div>
+<p id="no-docs" class="muted" hidden>Nessun documento corrisponde ai filtri.</p>
+<p class="note">I documenti di esempio sono segnaposto e non hanno valore ufficiale.</p>

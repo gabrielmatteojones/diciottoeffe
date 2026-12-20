@@ -1,0 +1,43 @@
+# Per aggiungere un progetto: aggiungi un blocco qui + un file in _projects/<id>.md
+# (ESEMPIO: tutti i dati sono segnaposto da sostituire con quelli reali)
+- id: inspired-by-gabriel
+  name: Inspired by Gabriel
+  initials: IG
+  logo: ""            # opzionale: /assets/img/logo.svg
+  description: Grafica, comunicazione e servizi creativi.
+  category: Creatività
+  status: Attivo      # Attivo | In sviluppo | Da definire | Sospeso
+  website: ""
+  lead: "Da indicare"
+  legal_entity: "Da indicare"
+  email: info@esempio.org
+- id: x-options
+  name: X-Options
+  initials: XO
+  description: Progetto da definire.
+  category: Da definire
+  status: Da definire
+  website: ""
+  lead: "Da indicare"
+  legal_entity: "Da indicare"
+  email: info@esempio.org
+- id: ludora
+  name: Ludora
+  initials: LU
+  description: Raccolta e organizzazione di giochi e attività educative.
+  category: Educazione
+  status: Attivo
+  website: ""
+  lead: "Da indicare"
+  legal_entity: "Da indicare"
+  email: info@esempio.org
+- id: studentando
+  name: Studentando
+  initials: ST
+  description: Servizi e strumenti digitali per studenti.
+  category: Servizi digitali
+  status: Attivo
+  website: ""
+  lead: "Da indicare"
+  legal_entity: "Da indicare"
+  email: info@esempio.org

@@ -1,0 +1,8 @@
+---
+layout: page
+title: Notizie
+lead: Comunicazioni, novità, aggiornamenti e avvisi di 18F e dei progetti.
+---
+<label for="f-proj">Filtra per progetto</label>
+<select id="f-proj"><option value="">Tutti</option>{% for p in site.data.projects %}<option value="{{ p.name }}">{{ p.name }}</option>{% endfor %}</select>
+<div id="news">{% include news-list.html items=site.posts %}</div>

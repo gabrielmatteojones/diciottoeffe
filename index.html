@@ -1,18 +1,33 @@
 ---
 layout: default
+title: Home
 ---
-
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
-
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
-
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
+<section class="hero"><div class="wrap">
+  <h1>Un gruppo. Molte idee. Una visione condivisa.</h1>
+  <p class="lead">Coordiniamo, supportiamo e supervisioniamo progetti indipendenti, promuovendo trasparenza, responsabilità e collaborazione.</p>
+  <p><a class="btn inv" href="{{ '/progetti/' | relative_url }}">Scopri i progetti</a> <a class="btn inv ghost" href="{{ '/trasparenza/' | relative_url }}">Trasparenza</a></p>
+</div></section>
+<div class="wrap">
+<section class="section" id="chi-siamo"><h2>Chi siamo</h2>
+  <p class="lead">18F riunisce progetti, iniziative e organizzazioni indipendenti. Offre coordinamento, supervisione e strumenti condivisi, senza sostituirsi a chi gestisce ogni attività.</p>
+  <div class="cols3">
+    <div><h3>18F</h3><p>Coordinamento, amministrazione condivisa e supervisione.</p></div>
+    <div><h3>Progetti</h3><p>Gestione delle proprie attività e dei propri servizi.</p></div>
+    <div><h3>Organizzazioni giuridiche</h3><p>Responsabilità contrattuali, fiscali e amministrative proprie.</p></div>
+  </div></section>
+<section class="section" id="progetti"><h2>I nostri progetti</h2>
+  <div class="grid">{% for p in site.data.projects %}{% include project-card.html p=p %}{% endfor %}</div></section>
+<section class="section" id="come-lavoriamo"><h2>Come lavoriamo</h2>
+  <ol class="steps"><li><strong>Indipendenza.</strong> Ogni progetto decide e risponde delle proprie attività.</li>
+  <li><strong>Coordinamento.</strong> 18F offre un quadro comune e supporto organizzativo.</li>
+  <li><strong>Supervisione.</strong> Verifichiamo che informazioni e comunicazioni siano chiare e pubbliche.</li>
+  <li><strong>Collaborazione.</strong> Condividiamo strumenti, esperienza e risorse.</li></ol></section>
+<section class="section" id="trasparenza"><h2>Trasparenza</h2>
+  <p class="lead">Chi gestisce un progetto, come funziona, chi contattare e quali documenti consultare: tutto in un unico posto.</p>
+  <p><a class="btn" href="{{ '/trasparenza/' | relative_url }}">Consulta i documenti</a></p></section>
+<section class="section" id="notizie"><h2>Ultime notizie</h2>{% include news-list.html items=site.posts limit=5 %}
+  <p><a href="{{ '/notizie/' | relative_url }}">Tutte le notizie</a></p></section>
+<section class="section" id="contatti"><h2>Contatti</h2>
+  <p>Informazioni generali: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+  <p>Per questioni su un servizio, usa la <a href="{{ '/assistenza/' | relative_url }}">pagina di assistenza</a>: la segnalazione arriva al progetto interessato.</p></section>
 </div>

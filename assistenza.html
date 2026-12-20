@@ -1,0 +1,20 @@
+---
+layout: page
+title: Assistenza
+lead: Scrivi al progetto interessato: la tua segnalazione arriva a chi può rispondere.
+permalink: /assistenza/
+---
+<form id="support" class="form">
+  <label for="s-proj">Progetto</label>
+  <select id="s-proj" required><option value="">Seleziona…</option><option value="{{ site.contact_email }}">Assistenza generale 18F</option>{% for p in site.data.projects %}<option value="{{ p.email }}" data-id="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+  <label for="s-type">Tipo di richiesta</label>
+  <select id="s-type"><option>Assistenza generale</option><option>Segnalazione di un problema</option><option>Reclamo</option><option>Informazioni su pagamenti e servizi</option></select>
+  <label for="s-msg">Messaggio</label>
+  <textarea id="s-msg" rows="6" required></textarea>
+  <button class="btn" type="submit">Prepara email</button>
+  <p class="muted">Si aprirà il tuo programma di posta con il messaggio già indirizzato. Nessun dato passa dal sito.</p>
+</form>
+<h2 id="responsabilita">Chi risponde di cosa</h2>
+<p><strong>18F</strong> coordina e supervisiona; <strong>i progetti</strong> gestiscono attività e servizi; <strong>le organizzazioni giuridiche</strong> hanno proprie responsabilità contrattuali, fiscali e amministrative. 18F non è garante legale dei servizi dei singoli progetti. Per pagamenti e contratti fai riferimento al soggetto indicato nella pagina del progetto.</p>
+<h2>Contatti per progetto</h2>
+<ul>{% for p in site.data.projects %}<li><a href="{{ '/progetti/' | append: p.id | append: '/' | relative_url }}">{{ p.name }}</a>: <a href="mailto:{{ p.email }}">{{ p.email }}</a></li>{% endfor %}</ul>
