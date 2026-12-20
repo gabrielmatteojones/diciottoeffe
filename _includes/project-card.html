@@ -1,0 +1,12 @@
+{% assign p = include.p %}
+<article class="card">
+  <div class="mark">{% if p.logo != "" and p.logo %}<img src="{{ p.logo | relative_url }}" alt="Logo {{ p.name }}">{% else %}<span aria-hidden="true">{{ p.initials }}</span>{% endif %}</div>
+  <h3><a href="{{ '/progetti/' | append: p.id | append: '/' | relative_url }}">{{ p.name }}</a></h3>
+  <p>{{ p.description }}</p>
+  <dl>
+    <dt>Categoria</dt><dd>{{ p.category }}</dd>
+    <dt>Stato</dt><dd><span class="badge">{{ p.status }}</span></dd>
+    <dt>Responsabile</dt><dd>{{ p.lead }}</dd>
+    {% if p.website != "" and p.website %}<dt>Sito</dt><dd><a href="{{ p.website }}" rel="noopener">Sito ufficiale</a></dd>{% endif %}
+  </dl>
+</article>

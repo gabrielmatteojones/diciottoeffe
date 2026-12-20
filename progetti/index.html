@@ -1,0 +1,6 @@
+---
+layout: page
+title: Progetti
+lead: I progetti che fanno parte di 18F. Ognuno ha una pagina propria con comunicazioni, documenti e contatti.
+---
+<div class="grid">{% for p in site.data.projects %}{% include project-card.html p=p %}{% endfor %}</div>

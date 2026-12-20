@@ -1,0 +1,7 @@
+{% if include.items.size > 0 %}
+<ul class="list docs">{% for d in include.items %}
+  <li data-project="{{ d.project }}" data-category="{{ d.category }}"><time datetime="{{ d.date | date: '%Y-%m-%d' }}">{{ d.date | date: "%d/%m/%Y" }}</time>
+  {% if d.link != "" and d.link %}<a href="{{ d.link | relative_url }}">{{ d.title }}</a>{% else %}<span>{{ d.title }}</span>{% endif %}
+  <span class="badge">{{ d.category }}</span>
+  {% if d.project != "18f" %}{% assign pp = site.data.projects | where: "id", d.project | first %}<span class="muted">{{ pp.name }}</span>{% endif %}</li>
+{% endfor %}</ul>{% else %}<p class="muted">Nessun documento disponibile.</p>{% endif %}

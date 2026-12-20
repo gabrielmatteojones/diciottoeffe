@@ -1,17 +1,9 @@
 ---
 layout: default
 ---
-
-<article class="post">
+<article class="wrap section narrow">
+  <p class="muted"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d/%m/%Y" }}</time> · {{ page.type | default: "Novità" }}</p>
   <h1>{{ page.title }}</h1>
-
-  <div class="entry">
-    {{ content }}
-  </div>
-
-  <div class="date">
-    Written on {{ page.date | date: "%B %e, %Y" }}
-  </div>
-
-  {% include disqus.html %}
+  {% if page.project %}{% assign p = site.data.projects | where: "id", page.project | first %}<p>Progetto: <a href="{{ '/progetti/' | append: p.id | append: '/' | relative_url }}">{{ p.name }}</a></p>{% endif %}
+  {{ content }}
 </article>

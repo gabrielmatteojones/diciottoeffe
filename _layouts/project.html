@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign p = site.data.projects | where: "id", page.project_id | first %}
+{% assign news = site.posts | where: "project", p.id %}
+{% assign docs = site.documents | where: "project", p.id | sort: "date" | reverse %}
+<div class="wrap section">
+  <p class="muted"><a href="{{ '/progetti/' | relative_url }}">Progetti</a> / {{ p.name }}</p>
+  <div class="phead"><div class="mark big">{% if p.logo != "" and p.logo %}<img src="{{ p.logo | relative_url }}" alt="Logo {{ p.name }}">{% else %}<span aria-hidden="true">{{ p.initials }}</span>{% endif %}</div>
+  <div><h1>{{ p.name }}</h1><p class="lead">{{ p.description }}</p></div></div>
+  <nav class="subnav" aria-label="Sezioni del progetto"><a href="#panoramica">Panoramica</a><a href="#comunicazioni">Comunicazioni</a><a href="#documenti">Documenti</a><a href="#organizzazione">Organizzazione</a><a href="#contatti">Contatti</a></nav>
+  <section id="panoramica"><h2>Panoramica</h2>{{ content }}</section>
+  <section id="comunicazioni"><h2>Ultime comunicazioni e aggiornamenti</h2>{% include news-list.html items=news limit=10 %}</section>
+  <section id="documenti"><h2>Documenti pubblici</h2>
+    <h3>Amministrativi</h3>{% assign a = docs | where: "category", "Amministrativo" %}{% include doc-list.html items=a %}
+    <h3>Trasparenza e governance</h3>{% assign t = docs | where_exp: "d", "d.category != 'Amministrativo'" %}{% include doc-list.html items=t %}
+  </section>
+  <section id="organizzazione"><h2>Informazioni organizzative</h2>
+    <dl class="info"><dt>Categoria</dt><dd>{{ p.category }}</dd><dt>Stato</dt><dd>{{ p.status }}</dd><dt>Responsabile</dt><dd>{{ p.lead }}</dd><dt>Soggetto giuridico</dt><dd>{{ p.legal_entity }}</dd></dl>
+    <p class="note">Il progetto gestisce autonomamente attività e servizi. Contratti, fatturazione e obblighi fiscali fanno capo al soggetto giuridico indicato sopra, non a 18F.</p>
+  </section>
+  <section id="contatti"><h2>Contatti e assistenza</h2>
+    <p><a href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+    <p><a class="btn" href="{{ '/assistenza/?progetto=' | append: p.id | relative_url }}">Invia una segnalazione</a>
+    {% if p.website != "" and p.website %} <a class="btn ghost" href="{{ p.website }}" rel="noopener">Sito ufficiale</a>{% endif %}</p>
+  </section>
+</div>

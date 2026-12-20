@@ -1,0 +1,7 @@
+{% if include.items.size > 0 %}
+<ul class="list">{% for n in include.items limit: include.limit %}
+  <li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%d/%m/%Y" }}</time>
+  <a href="{{ n.url | relative_url }}">{{ n.title }}</a>
+  <span class="badge">{{ n.type | default: "Novità" }}</span>
+  {% if n.project %}{% assign pp = site.data.projects | where: "id", n.project | first %}<span class="muted">{{ pp.name }}</span>{% endif %}</li>
+{% endfor %}</ul>{% else %}<p class="muted">Nessuna comunicazione pubblicata.</p>{% endif %}
